@@ -1,51 +1,38 @@
-/**
- * =====================================================
- *  MAIN CLASS - UseCase3PalindromeCheckerApp
- * =====================================================
- * <p>
- * Use Case 3: Reverse String Based Palindrome Check
- * <p>
- * Description:
- * This class checks whether a string is a palindrome
- * by reversing the string and comparing it with
- * the original value.
- * <p>
- * At this stage, the application:
- * - Iterates the string in reverse order
- * - Builds a reversed version
- * - Compares original and reversed strings
- * - Displays validation result
- * <p>
- * This introduces transformation-based validation.
- *
- * @author Developer
- * @version 3.0
- */
-
-class UseCase3PalindromeCheckerApp {
+class UseCase4PalindromeCheckerApp {
 
     /**
-     * Application entry point for UC3.
-     *
+     * Application entry point.
      */
     static void main() {
 
-        // Original string
+        // Hardcoded input string
         String input = "madam";
 
-        // Variable to store reversed string
-        StringBuilder reversed = new StringBuilder();
+        // Convert string to character array
+        char[] characters = input.toCharArray();
 
-        // Iterate from the last character to the first
-        for (int i = input.length() - 1; i >= 0; i--) {
-            reversed.append(input.charAt(i));
+        // Two-pointer approach
+        int left = 0;
+        int right = characters.length - 1;
+
+        boolean isPalindrome = true;
+
+        while (left < right) {
+            if (characters[left] != characters[right]) {
+                isPalindrome = false;
+                break;
+            }
+            left++;
+            right--;
         }
 
-        // Compare original and reversed string
-        if (input.contentEquals(reversed)) {
-            System.out.println("The string \"" + input + "\" is a Palindrome.");
+        // Display result
+        System.out.println("Input String: " + input);
+
+        if (isPalindrome) {
+            System.out.println("Result: The string is a palindrome.");
         } else {
-            System.out.println("The string \"" + input + "\" is NOT a Palindrome.");
+            System.out.println("Result: The string is NOT a palindrome.");
         }
     }
 }
