@@ -1,38 +1,36 @@
-class UseCase4PalindromeCheckerApp {
+import java.util.Stack;
 
-    /**
-     * Application entry point.
-     */
+class UseCase5PalindromeCheckerApp {
+
+
     static void main() {
 
-        // Hardcoded input string
-        String input = "madam";
 
-        // Convert string to character array
-        char[] characters = input.toCharArray();
+        String input = "noon";
 
-        // Two-pointer approach
-        int left = 0;
-        int right = characters.length - 1;
+
+        Stack<Character> stack = new Stack<>();
+
+
+        for (char c : input.toCharArray()) {
+            stack.push(c);
+        }
+
 
         boolean isPalindrome = true;
 
-        while (left < right) {
-            if (characters[left] != characters[right]) {
+
+        for (char c : input.toCharArray()) {
+
+
+            if (c != stack.pop()) {
                 isPalindrome = false;
                 break;
             }
-            left++;
-            right--;
         }
 
-        // Display result
-        System.out.println("Input String: " + input);
 
-        if (isPalindrome) {
-            System.out.println("Result: The string is a palindrome.");
-        } else {
-            System.out.println("Result: The string is NOT a palindrome.");
-        }
+        System.out.println("Input : " + input);
+        System.out.println("Is Palindrome : " + isPalindrome);
     }
 }
