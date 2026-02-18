@@ -1,23 +1,51 @@
-class UseCase2PalindromeCheckerApp {
+/**
+ * =====================================================
+ *  MAIN CLASS - UseCase3PalindromeCheckerApp
+ * =====================================================
+ * <p>
+ * Use Case 3: Reverse String Based Palindrome Check
+ * <p>
+ * Description:
+ * This class checks whether a string is a palindrome
+ * by reversing the string and comparing it with
+ * the original value.
+ * <p>
+ * At this stage, the application:
+ * - Iterates the string in reverse order
+ * - Builds a reversed version
+ * - Compares original and reversed strings
+ * - Displays validation result
+ * <p>
+ * This introduces transformation-based validation.
+ *
+ * @author Developer
+ * @version 3.0
+ */
+
+class UseCase3PalindromeCheckerApp {
 
     /**
-     * Application entry point for UC2.
+     * Application entry point for UC3.
      *
      */
     static void main() {
 
-        // Hardcoded string
+        // Original string
         String input = "madam";
 
-        // Assume the string is a palindrome
+        // Variable to store reversed string
+        StringBuilder reversed = new StringBuilder();
 
-        // Loop only till half of the string length
-        for (int i = 0; i < input.length() / 2; i++) {
-
-            // Compare characters from both ends
+        // Iterate from the last character to the first
+        for (int i = input.length() - 1; i >= 0; i--) {
+            reversed.append(input.charAt(i));
         }
 
-        // Print result
-        System.out.println("The string \"" + input + "\" is a Palindrome.");
+        // Compare original and reversed string
+        if (input.contentEquals(reversed)) {
+            System.out.println("The string \"" + input + "\" is a Palindrome.");
+        } else {
+            System.out.println("The string \"" + input + "\" is NOT a Palindrome.");
+        }
     }
 }
