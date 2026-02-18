@@ -1,17 +1,15 @@
 class UseCase4PalindromeCheckerApp {
 
-    /**
-     * Application entry point.
-     */
+    
     static void main() {
 
-        // Hardcoded input string
+        
         String input = "madam";
 
-        // Convert string to character array
+        
         char[] characters = input.toCharArray();
 
-        // Two-pointer approach
+        
         int left = 0;
         int right = characters.length - 1;
 
@@ -26,7 +24,7 @@ class UseCase4PalindromeCheckerApp {
             right--;
         }
 
-        // Display result
+        
         System.out.println("Input String: " + input);
 
         if (isPalindrome) {
